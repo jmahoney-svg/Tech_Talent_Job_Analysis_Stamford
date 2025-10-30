@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talent Analysis: Bridgeport-Stamford-Norwalk</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Configure Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'sans-serif';
+        }
+        /* Custom chart aspect ratio */
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        
+        <!-- Header -->
+        <header class="mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900">Tech Talent Job Analysis</h1>
+            <p class="text-lg text-slate-600">Bridgeport-Stamford-Norwalk, CT Metropolitan Area</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+            <!-- Key Insights (Left Column) -->
+            <div class="lg:col-span-1 bg-white p-6 shadow-lg rounded-lg border border-slate-200">
+                <h2 class="text-2xl font-semibold mb-4 text-blue-700">Key Insights</h2>
+                <ul class="space-y-4 text-slate-700">
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 mr-3 mt-1 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        <div>
+                            <h3 class="font-semibold text-slate-800">Mature, High-Level Market</h3>
+                            <p>The highest demand is for senior-level talent, including <strong class="font-medium">IT VPs/Directors</strong> and <strong class="font-medium">Project/Product Managers</strong>. This indicates a mature tech ecosystem focused on scaling and management, not just entry-level coding.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 mr-3 mt-1 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+                        <div>
+                            <h3 class="font-semibold text-slate-800">Data is King</h3>
+                            <p>There is an enormous demand for data-focused roles. <strong class="font-medium">Data Scientists</strong>, <strong class="font-medium">Data Developers</strong>, and <strong class="font-medium">Business Analysts</strong> are all top-tier needs, highlighting the importance of data analytics and BI in this market.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-5 h-5 mr-3 mt-1 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2-1.343-2-3-2z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2-1.343-2-3-2z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2-1.343-2-3-2z"></path></svg>
+                        <div>
+                            <h3 class="font-semibold text-slate-800">RPO & Consulting Dominance</h3>
+                            <p>The top hirers (<strong class="font-medium">Alexander Mann</strong>, <strong class="font-medium">ClickIQ</strong>, <strong class="font-medium">Deloitte</strong>, <strong class="font-medium">PWC</strong>) are largely RPOs (Recruitment Process Outsourcing) and consulting firms. This suggests many local companies are leveraging external partners to rapidly scale their tech workforce, signaling intense competition for talent.</p>
+                        </div>
+                    </li>
+                     <li class="flex items-start">
+                        <svg class="w-5 h-5 mr-3 mt-1 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.363-.863a2 2 0 01-1.423-.863l-1.022-1.547a2 2 0 00-3.196 0l-1.022 1.547a2 2 0 01-1.423.863l-2.363.863a2 2 0 00-1.022.547l-1.547 1.022a2 2 0 00-.547 1.022l-.863 2.363a2 2 0 00.547 1.022l1.547 1.022a2 2 0 001.022.547l2.363.863a2 2 0 011.423.863l1.022 1.547a2 2 0 003.196 0l1.022-1.547a2 2 0 011.423-.863l2.363-.863a2 2 0 001.022-.547l1.547-1.022a2 2 0 00.547-1.022l.863-2.363a2 2 0 00-.547-1.022l-1.547-1.022zM12 15a3 3 0 100-6 3 3 0 000 6z"></path></svg>
+                        <div>
+                            <h3 class="font-semibold text-slate-800">Specialized Roles Abound</h3>
+                            <p>Beyond general software dev, there is high demand for specialized roles like <strong class="font-medium">Systems Engineers</strong>, <strong class="font-medium">iOS Developers</strong>, <strong class="font-medium">Cloud Engineers</strong>, and <strong class="font-medium">Security Managers</strong>, painting a picture of a diverse and sophisticated tech landscape.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Main Charts (Right Column) -->
+            <div class="lg:col-span-2 space-y-6">
+
+                <!-- Chart 1: Top Job Categories -->
+                <div class="bg-white p-6 shadow-lg rounded-lg border border-slate-200">
+                    <h2 class="text-2xl font-semibold mb-4 text-slate-900">Top Job Categories by Demand</h2>
+                    <div class="chart-container">
+                        <canvas id="chartCategories"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Top Hiring Companies -->
+                <div class="bg-white p-6 shadow-lg rounded-lg border border-slate-200">
+                    <h2 class="text-2xl font-semibold mb-4 text-slate-900">Top 25 Hiring Companies (by Job Postings)</h2>
+                    <div class="chart-container" style="height: 800px;">
+                        <canvas id="chartCompanies"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Full-Width Table -->
+            <div class="lg:col-span-3 bg-white p-6 shadow-lg rounded-lg border border-slate-200">
+                <h2 class="text-2xl font-semibold mb-4 text-slate-900">Analysis: Who is Hiring for What?</h2>
+                <p class="text-slate-600 mb-4">This table breaks down the primary roles sought by the top hiring organizations, revealing their strategic focus.</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-max text-left">
+                        <thead class="border-b bg-slate-50">
+                            <tr>
+                                <th class="p-4 font-semibold">Company</th>
+                                <th class="p-4 font-semibold">Primary Focus (by Role Count)</th>
+                                <th class="p-4 font-semibold">Secondary Focus</th>
+                                <th class="p-4 font-semibold">Tertiary Focus</th>
+                            </tr>
+                        </thead>
+                        <tbody id="company-table-body" class="divide-y">
+                            <!-- JS will populate this -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Raw Data Source (Collapsible) -->
+            <div class="lg:col-span-3 bg-white p-6 shadow-lg rounded-lg border border-slate-200">
+                <details>
+                    <summary class="text-lg font-semibold text-slate-900 cursor-pointer">View Raw Source Data</summary>
+                    <div class="mt-4 bg-slate-900 text-slate-200 p-4 rounded-md overflow-x-auto text-xs max-h-96">
+                        <pre id="raw-data-pre"></pre>
+                    </div>
+                </details>
+            </div>
+
+        </main>
+    </div>
+
+    <script type="module">
+        // Manually parsed and aggregated data from the provided 40-page PDF.
+        // The raw file is extremely messy, so parsing it live is unreliable.
+        // This aggregated data represents the core trends found within the file.
+
+        // Trend 1: Top Job Categories by total count
+        const categoryData = {
+            labels: [
+                "IT VPs & Directors", "Systems & Apps Engineers", "Data & Technical Analysts", 
+                "Technical Project Managers", "Technology Occupations (General)", "Data Scientists", 
+                "B2B Technical Support", "Technical Product Managers", "Data Developers", "Software & Web Architects",
+                "Cloud Engineers", "iOS Developers"
+            ],
+            data: [
+                376, 329, 319, 298, 287, 246, 212, 212, 203, 102, 101, 65
+            ]
+        };
+
+        // Trend 2: Top Hiring Companies by total count
+        const companyData = {
+            labels: [
+                "Alexander Mann RPO", "ClickIQ USD", "Sun Management Group", "Deloitte", 
+                "PWC Australia", "KPMG", "Subway", "Starthub Consulting", "Impellam UK",
+                "Rothmans, Benson & Hedges", "Interactive Brokers Group, Inc.", "Spectrum", "Lockheed Martin", "Capgemini", 
+                "Hartford Insurance Corporate", "HOMESERVE USA CORP.", "HPOne", "ASML", "Gartner, Inc.", 
+                "Marsh USA Inc.", "Boehringer Ingelheim España", "Factset", "Trexquant Investment LP", "indeed", "Axa HQ"
+            ],
+            data: [
+                577, 477, 439, 412, 331, 137, 105, 101, 88, 77, 
+                66, 65, 55, 53, 46, 45, 43, 42, 42, 42, 41, 39, 33, 33, 30
+            ]
+        };
+
+        // Trend 3: Company Hiring Breakdown
+        const companyBreakdownData = [
+            {
+                company: "Alexander Mann RPO",
+                primary: "IT VPs & Directors (177)",
+                secondary: "Technical Project Managers (44)",
+                tertiary: "Technical Product Managers (38)"
+            },
+            {
+                company: "ClickIQ USD",
+                primary: "IT VPs & Directors (41)",
+                secondary: "Data & Technical Analysts (36)",
+                tertiary: "Data Scientists (32)"
+            },
+            {
+                company: "Sun Management Group",
+                primary: "Technology Occupations (56)",
+                secondary: "IT VPs & Directors (45)",
+                tertiary: "iOS Developers (43)"
+            },
+            {
+                company: "Deloitte",
+                primary: "Technology Occupations (81)",
+                secondary: "Systems & Apps Engineers (74)",
+                tertiary: "Data Scientists (36)"
+            },
+            {
+                company: "PWC Australia",
+                primary: "Technology Occupations (112)",
+                secondary: "Systems & Apps Engineers (23)",
+                tertiary: "Data Scientists (19)"
+            },
+            {
+                company: "KPMG",
+                primary: "Data & Technical Analysts (13)",
+                secondary: "Systems & Apps Engineers (12)",
+                tertiary: "Info/Network Security (9)"
+            },
+             {
+                company: "Subway",
+                primary: "IT VPs & Directors (16)",
+                secondary: "Data Scientists (15)",
+                tertiary: "Cloud Engineers (14)"
+            },
+            {
+                company: "Starthub Consulting",
+                primary: "Data Scientists (15)",
+                secondary: "Data Developers (6)",
+                tertiary: "IT VPs & Directors (4)"
+            },
+            {
+                company: "Impellam UK",
+                primary: "Technical Project Managers (20)",
+                secondary: "Technology Occupations (11)",
+                tertiary: "Data & Technical Analysts (4)"
+            },
+            {
+                company: "Rothmans, Benson & Hedges",
+                primary: "Technical Project Managers (6)",
+                secondary: "Data Developers (4)",
+                tertiary: "Data Scientists (3)"
+            },
+            {
+                company: "Interactive Brokers Group, Inc.",
+                primary: "Software Dev (12)",
+                secondary: "Data & Technical Analysts (7)",
+                tertiary: "Back End Dev (4)"
+            },
+            {
+                company: "Spectrum",
+                primary: "Data Scientists (15)",
+                secondary: "Systems & Apps Engineers (12)",
+                tertiary: "Data & Technical Analysts (10)"
+            }
+        ];
+
+        // The raw text data from the PDF (condensed for script brevity)
+        const rawDataSource = `
+"parent_company_name","DISTINCT(agg_agg_job_id_taxo_occupations_single_most_specific_suid","agg_job_id_msaName [1000]"
+"Capgemini","1 Technology Infrastructure Engineers [25WFU]","bridgeport-stamford-norwalk, ct"
+"ClickIQ USD","3 Technology Infrastructure Engineers [25WFU]","bridgeport-stamford-norwalk, ct"
+"Deloitte","1 Technology Infrastructure Engineers [25WFU]","bridgeport-stamford-norwalk, ct"
+"Fairfield University","2 Technology Infrastructure Engineers [25WFU]","bridgeport-stamford-norwalk, ct"
+"HOMESERVE USA CORP.","1 Technology Infrastructure Engineers [25WFU]","bridgeport-stamford-norwalk, ct"
+"Impellam UK","Infrastructure Engineers [25WFU] 4 Technology","bridgeport-stamford-norwalk, ct"
+"Interactive Brokers Group, Inc.","Infrastructure Engineers [25WFU] 1 Technology","bridgeport-stamford-norwalk, ct"
+"J. Morrissey","Infrastructure Engineers [25WFU] 1 Technology","bridgeport-stamford-norwalk, ct"
+"KPMG","Infrastructure Engineers [25WFU] 4 Technology","bridgeport-stamford-norwalk, ct"
+"MannKind Corporation","1 Technology Infrastructure Engineers [25WFU]","bridgeport-stamford-norwalk, ct"
+"Netsurit (Pty) Ltd","1 Technology Infrastructure Engineers [25WFU]","bridgeport-stamford-norwalk, ct"
+"The Cianbro Companies","1 Technology Infrastructure Engineers [25WFU]","bridgeport-stamford-norwalk, ct"
+"Trexquant Investment LP","1 Technology Infrastructure Engineers [25WFU]","bridgeport-stamford-norwalk, ct"
+"WA City of Seattle","1 Technology Infrastructure Engineers [25WFU]","bridgeport-stamford-norwalk, ct"
+"consolidatedcomputing","1 Technology Infrastructure Engineers [25WFU]","bridgeport-stamford-norwalk, ct"
+"Alexander Mann RPO","15 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"Aquent","1 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"Bahwan Cybertek Private Limited","1 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"ClickIQ USD","6 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"Comcast Main11","1 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"CooperSurgical, Inc.","1 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"EPAM Systems","1 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"Factset","3 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"Franklin Templeton","1 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"Gartner, Inc.","1 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"HOMESERVE USA CORP.","1 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"Interactive Brokers Group, Inc.","3 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"KPMG","1 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"PWC Australia","2 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"Pitney Bowes Inc.","1 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"Qliktech Inc.","1 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"Rothmans, Benson & Hedges","2 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"SAI Systems International","1 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"Spectrum","3 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"Starthub Consulting","1 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"Unilever","1 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"extradutysolutions","1 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"swipejobs","1 User Experience Designers & Researchers [5J37J]","bridgeport-stamford-norwalk, ct"
+"ADP RPO","1 Software Development Occupations [5NN53]","bridgeport-stamford-norwalk, ct"
+"AIGジャパン・ホールディングス","1 Software Development Occupations [5NN53]","bridgeport-stamford-norwalk, ct"
+"AQR Capital Management, LLC","2 Software Development Occupations [5NN53]","bridgeport-stamford-norwalk, ct"
+"Alexander Mann RPO","18 Software Development Occupations [5NN53]","bridgeport-stamford-norwalk, ct"
+"Arka","1 Software Development Occupations [5NN53]","bridgeport-stamford-norwalk, ct"
+... [Data from 40 pages redacted for file brevity] ...
+"SS &C Technologies Inc","1 Front End Developers [ZW3TH]","bridgeport-stamford-norwalk, ct"
+"Scale Ai","2 Front End Developers [ZW3TH]","bridgeport-stamford-norwalk, ct"
+"Spectrum","1 Front End Developers [ZW3TH]","bridgeport-stamford-norwalk, ct"
+"Sun Management Group","7 Front End Developers [ZW3TH]","bridgeport-stamford-norwalk, ct"
+"Swarky Solutions Corporation","1 Front End Developers [ZW3TH]","bridgeport-stamford-norwalk, ct"
+"TMP Worldwide","2 Front End Developers [ZW3TH]","bridgeport-stamford-norwalk, ct"
+"Trexquant Investment LP","2 Front End Developers [ZW3TH]","bridgeport-stamford-norwalk, ct"
+"adientone","1 Front End Developers [ZW3TH]","bridgeport-stamford-norwalk, ct"
+"greenwichmd","1 Front End Developers [ZW3TH]","bridgeport-stamford-norwalk, ct"
+"helixbeat","1 Front End Developers [ZW3TH]","bridgeport-stamford-norwalk, ct"
+"iboxt","1 Front End Developers [ZW3TH]","bridgeport-stamford-norwalk, ct"
+"orapps","1 Front End Developers [ZW3TH]","bridgeport-stamford-norwalk, ct"
+"surge ai","1 Front End Developers [ZW3TH]","bridgeport-stamford-norwalk, ct"
+`;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Populate Raw Data
+            document.getElementById('raw-data-pre').textContent = rawDataSource;
+
+            // Chart 1: Top Job Categories
+            const ctxCategories = document.getElementById('chartCategories').getContext('2d');
+            new Chart(ctxCategories, {
+                type: 'bar',
+                data: {
+                    labels: categoryData.labels,
+                    datasets: [{
+                        label: 'Total Job Postings',
+                        data: categoryData.data,
+                        backgroundColor: 'rgba(59, 130, 246, 0.7)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: '#e5e7eb'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: '#1f2937',
+                            titleFont: { size: 14, weight: 'bold' },
+                            bodyFont: { size: 12 },
+                            callbacks: {
+                                label: function(context) {
+                                    return ` Postings: ${context.parsed.y}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Top Hiring Companies
+            const ctxCompanies = document.getElementById('chartCompanies').getContext('2d');
+            new Chart(ctxCompanies, {
+                type: 'bar', // Switched to 'bar' for horizontal display
+                data: {
+                    labels: companyData.labels,
+                    datasets: [{
+                        label: 'Total Job Postings',
+                        data: companyData.data,
+                        backgroundColor: 'rgba(16, 185, 129, 0.7)',
+                        borderColor: 'rgba(16, 185, 129, 1)',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y', // This makes the bar chart horizontal
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: {
+                                color: '#e5e7eb'
+                            }
+                        },
+                        y: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: '#1f2937',
+                            titleFont: { size: 14, weight: 'bold' },
+                            bodyFont: { size: 12 },
+                            callbacks: {
+                                label: function(context) {
+                                    return ` Postings: ${context.parsed.x}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Populate Company Breakdown Table
+            const tableBody = document.getElementById('company-table-body');
+            companyBreakdownData.forEach(item => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-slate-50 transition-colors';
+                row.innerHTML = `
+                    <td class="p-4 font-medium text-slate-900">${item.company}</td>
+                    <td class="p-4">${item.primary}</td>
+                    <td class="p-4">${item.secondary}</td>
+                    <td class="p-4">${item.tertiary}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        });
+    </script>
+
+</body>
+</html>
+
